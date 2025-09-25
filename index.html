@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaySecure Panamá S.A. - Simulador</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <header class="bg-white shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 flex items-center justify-center bg-gradient-to-br from-green-600 to-teal-500 rounded-lg shadow-md">
+                    <svg viewBox="0 0 64 64" class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <rect x="6" y="10" width="52" height="40" rx="6" fill="white" opacity="0.06" />
+                        <path d="M32 6 L44 18 V36 C44 46 36 54 32 56 C28 54 20 46 20 36 V18 L32 6 Z" fill="white" opacity="0.12" />
+                        <path d="M32 14 L38 20 L30 28 L24 22 L32 14 Z" fill="white"/>
+                        <path d="M22 34 C22 28 27 24 32 24 C37 24 42 28 42 34" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <rect x="28" y="30" width="8" height="6" rx="1" fill="white" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-semibold">PaySecure Panamá S.A.</h1>
+                    <p class="text-xs text-gray-500">Procesamiento de pagos confiable y seguro</p>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex gap-6 text-sm">
+                <a href="#features" class="hover:text-teal-600">Servicios</a>
+                <a href="#simulador" class="hover:text-teal-600">Simulador</a>
+                <a href="#architecture" class="hover:text-teal-600">Arquitectura</a>
+                <a href="#compliance" class="hover:text-teal-600">PCI DSS</a>
+                <a href="#contact" class="px-4 py-2 bg-teal-600 text-white rounded-md shadow-sm hover:opacity-95">Contactar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        <section class="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <h2 class="text-3xl font-extrabold leading-tight">Procesa pagos con confianza. Protege los datos de tus clientes.</h2>
+                <p class="mt-4 text-gray-600">PaySecure Panamá ofrece una plataforma de pagos completa: pasarela para e-commerce, APIs para integraciones, terminales POS y servicios de tokenización. Cumplimos con los estándares PCI DSS para garantizar la seguridad en cada transacción.</p>
+
+                <div class="mt-6 flex gap-3 flex-wrap">
+                    <a href="#simulador" class="px-5 py-3 bg-teal-600 text-white rounded-md shadow">Probar el Simulador</a>
+                    <a href="#architecture" class="px-5 py-3 border border-gray-200 rounded-md">Ver arquitectura</a>
+                </div>
+            </div>
+
+            <div class="order-first md:order-last">
+                <div class="bg-gradient-to-br from-white to-gray-50 border border-gray-100 rounded-2xl p-6 shadow-md">
+                    <h3 class="text-xl font-semibold">Demostración - Simulador</h3>
+                    <p class="text-sm text-gray-500 mt-2">Ejecuta escenarios de prueba para validar controles PCI DSS en un entorno simulado.</p>
+                    <ul class="mt-4 space-y-3 text-sm text-gray-600">
+                        <li>Configurar entorno de pruebas con red segmentada y base de datos tokenizada.</li>
+                        <li>Ejecutar checklist PCI DSS: firewall, cifrado, control de accesos y auditoría.</li>
+                        <li>Generar reporte con resultados y medidas correctivas.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulador" class="mt-12">
+            <h2 class="text-2xl font-bold text-center text-teal-600 mb-2">Simulador PCI DSS</h2>
+            <p class="text-center text-gray-600 mb-10">Visualiza cómo se protegen los datos de una tarjeta de crédito.</p>
+
+            <div class="bg-white p-8 rounded-lg shadow-md mb-8">
+                <h3 class="text-2xl font-semibold mb-4">Ingresar datos de la tarjeta</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Número de Tarjeta (PAN)</label>
+                        <input id="inputPan" type="text" placeholder="Ej. 4242 4242 4242 4242" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:border-teal-500 focus:ring-teal-500" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Código de Seguridad (CVV)</label>
+                        <input id="inputCvv" type="text" placeholder="Ej. 123" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:border-teal-500 focus:ring-teal-500" maxlength="3" />
+                    </div>
+                </div>
+                <button onclick="simularTransaccion()" class="mt-6 w-full py-3 px-4 bg-teal-600 text-white font-bold rounded-md shadow-lg hover:bg-teal-700 transition-colors">
+                    Simular Transacción Segura
+                </button>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow-md">
+                <h3 class="text-2xl font-semibold mb-4">Resultados de la Simulación</h3>
+                <div id="resultados" class="space-y-6">
+                    <div id="resultadoPaso1" class="hidden">
+                        <h4 class="font-bold text-lg">Paso 1: Recopilación de Datos (Entorno CDE)</h4>
+                        <p class="text-gray-600">En un entorno seguro, los datos sensibles se capturan y se envían para su procesamiento.</p>
+                    </div>
+                    <div id="resultadoPaso2" class="hidden">
+                        <h4 class="font-bold text-lg">Paso 2: Tokenización y Cifrado</h4>
+                        <p class="text-gray-600">El número de tarjeta (PAN) se convierte en un **token no sensible**. Los datos se cifran para el tránsito.</p>
+                    </div>
+                    <div id="resultadoPaso3" class="hidden">
+                        <h4 class="font-bold text-lg">Paso 3: Almacenamiento Seguro</h4>
+                        <p class="text-gray-600">Los datos originales se destruyen o se almacenan en una bóveda cifrada. Solo el token y un identificador de la transacción persisten en el sistema del comerciante.</p>
+                        <div class="mt-4 p-4 border rounded-md bg-gray-50">
+                            <p><strong>Datos almacenados en la base de datos:</strong></p>
+                            <ul class="font-mono text-sm mt-2">
+                                <li><span class="text-green-600">Número de Tarjeta:</span> <span id="outputToken"></span></li>
+                                <li><span class="text-red-600">Código de Seguridad (CVV):</span> <span class="line-through">***</span></li>
+                                <li><span class="text-gray-600">ID de Transacción:</span> <span id="outputId"></span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="architecture" class="mt-12">
+            <h3 class="text-2xl font-bold">Arquitectura del sistema (resumen)</h3>
+            <p class="mt-2 text-gray-600">Diagrama lógico que muestra la segmentación de la red y los componentes clave.</p>
+            <div class="mt-6 bg-white rounded-lg shadow-sm p-6 grid md:grid-cols-3 gap-6">
+                <div>
+                    <h4 class="font-semibold">Perímetro</h4>
+                    <ul class="text-xs text-gray-600 mt-2 space-y-2">
+                        <li>Firewall perimetral</li>
+                        <li>WAF (Web Application Firewall)</li>
+                        <li>Balanceador de carga</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Zona de Aplicaciones</h4>
+                    <ul class="text-xs text-gray-600 mt-2 space-y-2">
+                        <li>Servidores de aplicación</li>
+                        <li>API Gateway</li>
+                        <li>Servicios de autenticación</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Zona de Datos (CDE)</h4>
+                    <ul class="text-xs text-gray-600 mt-2 space-y-2">
+                        <li>Base de datos tokenizada</li>
+                        <li>Backups encriptados</li>
+                        <li>SIEM y logging centralizado</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="compliance" class="mt-12">
+            <h3 class="text-2xl font-bold">Cumplimiento PCI DSS - Checklist (resumen)</h3>
+            <div class="mt-4 grid md:grid-cols-3 gap-4">
+                <div class="p-4 bg-white rounded shadow-sm">Firewall configurado ✅</div>
+                <div class="p-4 bg-white rounded shadow-sm">Contraseñas seguras ✅</div>
+                <div class="p-4 bg-white rounded shadow-sm">Cifrado de datos ✅</div>
+                <div class="p-4 bg-white rounded shadow-sm">Control de accesos ✅</div>
+                <div class="p-4 bg-white rounded shadow-sm">Antivirus actualizado ✅</div>
+                <div class="p-4 bg-white rounded shadow-sm">Monitoreo y logs centralizados ✅</div>
+            </div>
+        </section>
+
+        <section id="contact" class="mt-12 mb-20">
+            <h3 class="text-2xl font-bold">Contacto</h3>
+            <p class="text-gray-600 mt-2">Solicita una demo o pregunta por el simulador PCI DSS.</p>
+            <form id="contactForm" class="mt-6 grid md:grid-cols-2 gap-4" action="submit_form.php" method="POST">
+                <input name="name" placeholder="Nombre" class="p-3 rounded border border-gray-200" required />
+                <input name="company" placeholder="Empresa" class="p-3 rounded border border-gray-200" required />
+                <input name="email" type="email" placeholder="Correo electrónico" class="p-3 rounded border border-gray-200 col-span-2" required />
+                <textarea name="message" placeholder="Mensaje" class="p-3 rounded border border-gray-200 col-span-2 h-28" required></textarea>
+                <div class="col-span-2 text-right">
+                    <button type="submit" class="px-5 py-3 bg-teal-600 text-white rounded-md">Enviar consulta</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t mt-10">
+        <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between text-sm text-gray-500">
+            <div>© 2025 PaySecure Panamá S.A. - Todos los derechos reservados.</div>
+            <div class="mt-3 md:mt-0">Política de privacidad · Términos · Soporte</div>
+        </div>
+    </footer>
+
+    <script>
+        // Script para el Simulador PCI DSS
+        function simularTransaccion() {
+            const pan = document.getElementById('inputPan').value.replace(/\s/g, '');
+            const cvv = document.getElementById('inputCvv').value;
+            const resultadosDiv = document.getElementById('resultados');
+            
+            if (!/^\d{16}$/.test(pan)) {
+                alert('Por favor, ingrese un número de tarjeta válido de 16 dígitos.');
+                return;
+            }
+
+            const pasos = ['resultadoPaso1', 'resultadoPaso2', 'resultadoPaso3'];
+            pasos.forEach(id => document.getElementById(id).classList.add('hidden'));
+
+            setTimeout(() => {
+                document.getElementById('resultadoPaso1').classList.remove('hidden');
+                
+                setTimeout(() => {
+                    document.getElementById('resultadoPaso2').classList.remove('hidden');
+                    
+                    const token = '**** **** **** ' + pan.substring(12, 16);
+                    const transactionId = 'TXN-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+
+                    document.getElementById('outputToken').textContent = token;
+                    document.getElementById('outputId').textContent = transactionId;
+
+                    setTimeout(() => {
+                        document.getElementById('resultadoPaso3').classList.remove('hidden');
+                    }, 1500); 
+
+                }, 1500); 
+
+            }, 500);
+        }
+
+        // Script para el formulario de Contacto
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const formData = new FormData(form);
+
+            fetch(form.action, {
+                method: form.method,
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                } else {
+                    throw new Error('Network response was not ok.');
+                }
+            })
+            .then(data => {
+                if (data.success) {
+                    alert('¡Mensaje enviado con éxito!');
+                    form.reset();
+                } else {
+                    alert('Hubo un error al enviar el mensaje. Por favor, inténtelo de nuevo.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Hubo un error de conexión. Por favor, inténtelo más tarde.');
+            });
+        });
+    </script>
+</body>
+</html>
